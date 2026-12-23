@@ -1,6 +1,6 @@
 # TripReady
 
-Live site: ADD YOUR VERCEL LINK HERE
+Live site: https://final-project-377-phi.vercel.app
 
 TripReady is a simple travel planner I made for INST 377. You type in a city and it shows you the weather, the exchange rate and the holidays, so you don't need a bunch of tabs open. You can save trips too.
 
