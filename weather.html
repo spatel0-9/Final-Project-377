@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather | TripReady</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">TripReady</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="weather.html" aria-current="page">Weather</a>
+        <a href="budget.html">Budget</a>
+        <a href="holidays.html">Holidays</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="city-bar">
+      <form id="city-form">
+        <label for="city-input">Where are you going?</label>
+        <div class="field-row">
+          <input id="city-input" type="text" placeholder="Try Lisbon" maxlength="100" required>
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p id="search-message" class="message" role="alert"></p>
+    </section>
+
+    <h1 id="page-title">Weather</h1>
+    <p id="page-message" class="message"></p>
+
+    <div id="page-content" hidden>
+      <section>
+        <h2>High and low temperature</h2>
+        <div class="chart-box"><canvas id="temperature-chart" role="img" aria-label="Line chart of daily high and low temperatures"></canvas></div>
+      </section>
+      <section>
+        <h2>Chance of rain</h2>
+        <div class="chart-box short"><canvas id="rain-chart" role="img" aria-label="Bar chart of the daily chance of rain"></canvas></div>
+      </section>
+      <section>
+        <h2>Day by day</h2>
+        <table>
+          <thead><tr><th>Day</th><th class="number">High</th><th class="number">Low</th><th class="number">Rain</th></tr></thead>
+          <tbody id="weather-rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Data from Open-Meteo, Frankfurter and Nager.Date.</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+  <script>startPage(showWeather);</script>
+</body>
+</html>

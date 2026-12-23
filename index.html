@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TripReady</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">TripReady</a>
+      <nav>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="weather.html">Weather</a>
+        <a href="budget.html">Budget</a>
+        <a href="holidays.html">Holidays</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="city-bar">
+      <form id="city-form">
+        <label for="city-input">Where are you going?</label>
+        <div class="field-row">
+          <input id="city-input" type="text" placeholder="Try Lisbon" maxlength="100" required>
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p id="search-message" class="message" role="alert"></p>
+    </section>
+
+    <section id="city-section" hidden>
+      <h1 id="city-name"></h1>
+      <div class="two-columns">
+        <div>
+          <dl class="facts">
+            <div><dt>Country</dt><dd id="city-country"></dd></div>
+            <div><dt>Local time</dt><dd id="city-time"></dd></div>
+            <div><dt>Time zone</dt><dd id="city-timezone"></dd></div>
+            <div><dt>Population</dt><dd id="city-population"></dd></div>
+          </dl>
+          <form id="trip-form">
+            <label for="start-date">When does your trip start?</label>
+            <div class="field-row">
+              <input id="start-date" type="date" required>
+              <button type="submit">Save trip</button>
+            </div>
+            <p id="trip-message" class="message" role="status"></p>
+          </form>
+        </div>
+        <div id="map"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Saved trips</h2>
+      <p>Everyone can see these. Click one to go back to that city.</p>
+      <p id="trips-message" class="message">Loading...</p>
+      <ul id="trip-list" class="trip-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data from Open-Meteo, Frankfurter and Nager.Date.</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script>startHome();</script>
+</body>
+</html>

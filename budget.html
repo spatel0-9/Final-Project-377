@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget | TripReady</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">TripReady</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="weather.html">Weather</a>
+        <a href="budget.html" aria-current="page">Budget</a>
+        <a href="holidays.html">Holidays</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="city-bar">
+      <form id="city-form">
+        <label for="city-input">Where are you going?</label>
+        <div class="field-row">
+          <input id="city-input" type="text" placeholder="Try Lisbon" maxlength="100" required>
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p id="search-message" class="message" role="alert"></p>
+    </section>
+
+    <h1 id="page-title">Budget</h1>
+    <p id="page-message" class="message"></p>
+
+    <div id="page-content" class="two-columns" hidden>
+      <section>
+        <label for="amount">How much are you bringing? (US dollars)</label>
+        <input id="amount" type="number" min="0" step="any" value="500">
+        <p id="converted" class="big-number" aria-live="polite"></p>
+        <p id="rate-note" class="note"></p>
+      </section>
+      <section>
+        <h2>Cheat sheet</h2>
+        <table>
+          <thead><tr><th>US dollars</th><th class="number">Local currency</th></tr></thead>
+          <tbody id="budget-rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Data from Open-Meteo, Frankfurter and Nager.Date.</p>
+  </footer>
+  <script src="script.js"></script>
+  <script>startPage(showBudget);</script>
+</body>
+</html>

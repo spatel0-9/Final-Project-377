@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holidays | TripReady</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">TripReady</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="weather.html">Weather</a>
+        <a href="budget.html">Budget</a>
+        <a href="holidays.html" aria-current="page">Holidays</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="city-bar">
+      <form id="city-form">
+        <label for="city-input">Where are you going?</label>
+        <div class="field-row">
+          <input id="city-input" type="text" placeholder="Try Lisbon" maxlength="100" required>
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p id="search-message" class="message" role="alert"></p>
+    </section>
+
+    <h1 id="page-title">Holidays</h1>
+    <p id="page-message" class="message"></p>
+
+    <div id="page-content" hidden>
+      <p>Heads up, some places might be closed on these days.</p>
+      <ul id="holiday-list" class="holiday-list"></ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>Data from Open-Meteo, Frankfurter and Nager.Date.</p>
+  </footer>
+  <script src="script.js"></script>
+  <script>startPage(showHolidays);</script>
+</body>
+</html>
